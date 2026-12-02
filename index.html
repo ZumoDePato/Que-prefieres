@@ -522,7 +522,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
   function rawPair(id){
     switch (id) {
       case 'aleatorio':
-        return Math.random() < 0.25 ? swapPair(pick(curadas)) : [pick(simple)(), pick(simple)()];
+        return Math.random() < 0.25 ? swapPair(pick(curadas)) : [pick(todas)(), pick(todas)()];
       case 'muy':
         return Math.random() < 0.15 ? swapPair(pick(curadas)) : [pick(todas)(), pick(todas)()];
       case 'loco':
@@ -547,6 +547,10 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
     var p, tries = 0;
     do {
       p = rawPair(id);
+      /* Todo es random: a veces una de las dos opciones viene de otro universo */
+      var r = Math.random();
+      if (id !== 'loco' && r < 0.3) p[Math.floor(Math.random()*2)] = pick(todas)();
+      else if (r < 0.45) p[Math.floor(Math.random()*2)] = rawPair(pick(MODES).id)[0];
       tries++;
     } while ((p[0] === p[1] || recent.indexOf(p[0]) !== -1 || recent.indexOf(p[1]) !== -1) && tries < 30);
     recent.push(p[0], p[1]);
@@ -590,8 +594,8 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
     var id = pick(state.modes);
     curMode = id;
     var p = newPair(id);
-    var lvl = (id === 'loco') ? 2 : (id === 'muy' ? 1 : 0);
-    var chaos = (id === 'loco') || (id === 'muy' && Math.random() < 0.2);
+    var lvl = (id === 'loco') ? 2 : 1;
+    var chaos = (id === 'loco') || Math.random() < 0.2;
     optA.querySelector('.txt').textContent = decorar(p[0], lvl);
     optB.querySelector('.txt').textContent = decorar(p[1], lvl);
     arena.classList.toggle('chaos', chaos);

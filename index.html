@@ -351,6 +351,71 @@ h1::after{
 .mode.on{border-color:var(--card-ink);box-shadow:0 5px 0 var(--card-ink)}
 .round,.done{border:4px solid var(--card-ink);box-shadow:0 6px 0 var(--card-ink)}
 
+/* ===== Pantalla única: menú de inicio + partida sin scroll ===== */
+body{overflow:hidden}
+.app{height:100%;min-height:0;padding:12px 14px 14px;gap:10px}
+.top h1{font-size:clamp(1.15rem,5vw,2rem);padding:6px 20px 8px}
+.top h1::after{top:-14px;right:-10px;font-size:1.2rem}
+.gear{width:46px;height:46px;font-size:1.4rem;font-weight:800}
+.turn{padding:4px 18px 4px 5px;gap:8px}
+.turn b{font-size:clamp(1.1rem,4.4vw,1.6rem)}
+.av{width:36px;height:36px;font-size:1rem}
+.said{min-height:0;margin:0;font-size:.9rem}
+.meta{gap:8px}
+.pill{padding:3px 12px;font-size:.82rem}
+.count{font-size:.85rem}
+.banner{padding:3px 14px;font-size:.8rem}
+.arena{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+.opt{min-height:0;padding:14px 24px;gap:6px;font-size:clamp(.92rem,3.8vw,1.3rem);line-height:1.22;text-wrap:balance}
+.opt .tag{width:34px;height:34px;font-size:.95rem}
+.opt .stk{font-size:2.4rem}
+.result{font-size:.82rem;gap:3px}
+.meter{height:16px}
+.vs{width:62px;height:62px;font-size:1.25rem;margin:-30px 0}
+.go{padding:11px 22px;font-size:1.2rem;max-width:400px}
+.go .dice{width:38px;height:38px;font-size:1.3rem}
+.hint{display:none}
+@media (min-width:720px){
+  .arena{grid-template-columns:1fr auto 1fr;grid-template-rows:none}
+  .opt{padding:34px 46px;font-size:clamp(1.15rem,2.1vw,1.55rem)}
+  .opt .tag{width:42px;height:42px}
+  .vs{width:84px;height:84px;font-size:1.6rem;margin:0 -36px}
+}
+@media (max-height:640px){
+  .turn,.meta{display:none}
+  .opt .stk{display:none}
+}
+
+/* Menú de inicio a pantalla completa */
+.sheet.menu{
+  align-items:center;
+  background:
+    radial-gradient(circle at 15% 10%,#3a1d6e 0,transparent 45%),
+    radial-gradient(circle at 90% 85%,#0f4a55 0,transparent 40%),
+    radial-gradient(rgba(255,247,232,.08) 1.5px,transparent 1.7px) 0 0/22px 22px,
+    var(--bg);
+}
+.sheet.menu .panel{
+  max-height:calc(100% - 20px);border-radius:34px;border:5px solid var(--card-ink);
+  box-shadow:0 9px 0 var(--card-ink),0 24px 50px rgba(0,0,0,.5);
+  padding:20px 18px 22px;gap:12px;
+}
+.logo{
+  align-self:center;font-family:var(--display);font-size:clamp(1.7rem,8vw,2.5rem);
+  color:var(--card-ink);padding:6px 24px 10px;border-radius:999px;border:4px solid var(--card-ink);
+  background:linear-gradient(180deg,#fff6b0,var(--lemon) 50%,#ffc93c);
+  box-shadow:0 7px 0 var(--card-ink);transform:rotate(-2deg);text-align:center;
+}
+.tag2{margin:0;text-align:center;color:var(--muted);font-weight:800;font-size:.9rem}
+.panel h2{font-size:1.1rem;margin-top:4px}
+.done{font-size:1.45rem;padding:15px;position:sticky;bottom:0}
+.cont{
+  appearance:none;border:4px solid var(--ink);background:transparent;color:var(--ink);
+  border-radius:999px;padding:11px;font:800 1rem var(--body);cursor:pointer;
+}
+.cont[hidden]{display:none}
+@media (min-width:720px){ .modes{grid-template-columns:repeat(4,1fr)} .sheet.menu .panel{max-width:760px} }
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
 }
@@ -361,7 +426,7 @@ h1::after{
 <main class="app">
   <div class="top">
     <h1 id="title">¿Qué prefieres?</h1>
-    <button class="gear" id="gear" type="button" aria-label="Ajustes: jugadores y categorías">⚙️</button>
+    <button class="gear" id="gear" type="button" aria-label="Menú: jugadores y categorías">☰</button>
   </div>
 
   <div class="turn" id="turn"><span class="av" id="av" aria-hidden="true">★</span><span>Le toca a</span><b id="who">Todos</b></div>
@@ -392,8 +457,10 @@ h1::after{
   <p class="hint">Toca una opción y luego lanza la siguiente. Los porcentajes son inventados.</p>
 </main>
 
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="stitle">
+<div class="sheet menu" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
   <div class="panel">
+    <div class="logo">¿Qué prefieres?</div>
+    <p class="tag2">Versión mega hiper random · para jugar en grupo</p>
     <h2 id="stitle">Jugadores</h2>
     <p class="sub" id="pcount">2 de 2 jugando</p>
     <div class="add">
@@ -407,7 +474,8 @@ h1::after{
     <p class="sub">Elige una o varias: cada pregunta sale de una al azar.</p>
     <div class="modes" id="mlist"></div>
 
-    <button class="done" id="done" type="button">¡Listo, a jugar!</button>
+    <button class="done" id="done" type="button">▶ Iniciar partida</button>
+    <button class="cont" id="cont" type="button" hidden>Volver a la partida</button>
   </div>
 </div>
 
@@ -958,21 +1026,37 @@ h1::after{
   $('padd').addEventListener('click', addPlayer);
   $('pname').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
 
-  function openSheet(){ $('sheet').hidden = false; $('done').focus(); }
-  function closeSheet(){
-    $('sheet').hidden = true;
-    $('gear').focus();
-    if (!picked) { /* la pregunta actual ya está en pantalla: se aplicarán los cambios en la siguiente */ }
+  function openMenu(fromGame){
+    $('sheet').hidden = false;
+    $('cont').hidden = !fromGame;
+    $('done').textContent = fromGame ? '🔄 Partida nueva' : '▶ Iniciar partida';
+    $('sheet').querySelector('.panel').scrollTop = 0;
+    $('done').focus();
   }
-  $('gear').addEventListener('click', openSheet);
-  $('done').addEventListener('click', closeSheet);
-  $('sheet').addEventListener('click', function(e){ if (e.target === $('sheet')) closeSheet(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+  function resumeGame(){ $('sheet').hidden = true; $('gear').focus(); }
+  function startGame(){
+    $('sheet').hidden = true;
+    n = 1; recent = []; bag = []; lastPlayer = null; busy = false;
+    var act = active();
+    curName = act.length ? nextPlayer() : null;
+    $('goLabel').textContent = '¿Qué prefieres?';
+    setPair();
+    showWho(curName, true);
+    if (!reduce) {
+      arena.classList.remove('enter'); void arena.offsetWidth; arena.classList.add('enter');
+      setTimeout(function(){ arena.classList.remove('enter'); }, 650);
+    }
+  }
+  $('gear').addEventListener('click', function(){ openMenu(true); });
+  $('done').addEventListener('click', startGame);
+  $('cont').addEventListener('click', resumeGame);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('sheet').hidden && !$('cont').hidden) resumeGame(); });
 
   /* ---------- Arranque ---------- */
   renderModes();
   renderPlayers();
   setPair();
+  openMenu(false);
 })();
 </script>
 </body>

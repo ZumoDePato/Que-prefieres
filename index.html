@@ -234,6 +234,123 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
 }
 .small{color:var(--muted);font-size:.85rem;font-weight:700}
 
+/* ===== Skin cómic-burbuja: contornos gruesos, brillo, trama de puntos ===== */
+body{
+  background:
+    radial-gradient(circle at 15% 10%, var(--g1,#3a1d6e) 0, transparent 45%),
+    radial-gradient(circle at 90% 85%, var(--g2,#0f4a55) 0, transparent 40%),
+    radial-gradient(rgba(255,247,232,.08) 1.5px, transparent 1.7px) 0 0/22px 22px,
+    var(--bg);
+}
+body::before{
+  content:'';position:fixed;inset:-60%;z-index:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.035) 0 7deg, transparent 7deg 14deg);
+  animation:rays 90s linear infinite;
+}
+@keyframes rays{to{transform:rotate(360deg)}}
+
+h1{
+  border:4px solid var(--card-ink);
+  background:linear-gradient(180deg,#fff6b0 0%,var(--lemon) 50%,#ffc93c 100%);
+  box-shadow:0 7px 0 var(--card-ink), 0 0 0 9px rgba(255,228,92,.16), 0 18px 30px rgba(0,0,0,.4);
+  position:relative;
+}
+h1::after{
+  content:'★';position:absolute;top:-18px;right:-12px;font-size:1.6rem;
+  color:#ff5d73;-webkit-text-stroke:2px var(--card-ink);transform:rotate(18deg);
+}
+.gear{border:4px solid var(--card-ink);box-shadow:0 6px 0 var(--card-ink)}
+
+.turn{
+  border:4px solid var(--card-ink);padding:8px 24px 8px 8px;
+  box-shadow:0 6px 0 var(--card-ink), 0 14px 24px rgba(0,0,0,.35);
+}
+.av{
+  width:44px;height:44px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;
+  border:3px solid var(--card-ink);
+  background:var(--avc,#ff5d73);color:#fff;
+  font-family:var(--display);font-size:1.25rem;
+  -webkit-text-stroke:1px var(--card-ink);
+  box-shadow:inset -4px -5px 0 rgba(0,0,0,.18), inset 3px 4px 0 rgba(255,255,255,.4);
+}
+.pill{border:3px solid var(--card-ink);box-shadow:0 4px 0 var(--card-ink)}
+.banner{border:3px solid var(--card-ink);box-shadow:0 4px 0 var(--card-ink)}
+
+.opt.a,.opt.b{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:5px solid var(--card-ink);
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.6) 0 9%, transparent 30%),
+    radial-gradient(rgba(26,18,48,.13) 1.4px, transparent 1.6px) 0 0/14px 14px,
+    linear-gradient(160deg, color-mix(in srgb, var(--c) 62%, #fff) 0%, var(--c) 48%, color-mix(in srgb, var(--c) 72%, #1a1230) 100%);
+  box-shadow:0 12px 0 var(--card-ink), 0 24px 44px rgba(0,0,0,.45), inset 0 -16px 0 rgba(0,0,0,.1);
+}
+.opt.a{--c:#ff5d73}
+.opt.b{--c:#2ee6c5}
+.opt::after{
+  content:'';position:absolute;inset:12px;border-radius:inherit;z-index:-1;
+  border:3px dashed rgba(26,18,48,.18);pointer-events:none;
+}
+.stk{
+  position:absolute;right:9%;top:8%;z-index:-1;
+  font-size:3.4rem;line-height:1;opacity:.6;transform:rotate(-14deg);
+  filter:drop-shadow(0 4px 0 rgba(26,18,48,.3));
+  pointer-events:none;
+}
+.opt .tag{border:3px solid #fff;box-shadow:0 4px 0 rgba(26,18,48,.45)}
+.opt .txt{text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.arena.picked .opt.chosen{
+  box-shadow:0 12px 0 var(--card-ink), 0 0 0 7px var(--lemon), 0 0 60px rgba(255,228,92,.7);
+}
+.meter{border:3px solid var(--card-ink);background:rgba(255,255,255,.45);height:22px}
+.meter i{background:repeating-linear-gradient(45deg,var(--card-ink) 0 9px,#4a3584 9px 18px);animation:stripes 1s linear infinite;background-size:25.5px 25.5px}
+@keyframes stripes{to{background-position:25.5px 0}}
+
+.vs{
+  position:relative;isolation:isolate;
+  background:transparent;box-shadow:none;
+  filter:drop-shadow(0 6px 0 var(--card-ink)) drop-shadow(0 12px 18px rgba(0,0,0,.4));
+  font-size:1.7rem;color:var(--card-ink);
+}
+.vs::before,.vs::after{
+  content:'';position:absolute;z-index:-1;
+  clip-path:polygon(50% 0%,61% 15%,79% 9%,79% 28%,98% 35%,86% 50%,98% 65%,79% 72%,79% 91%,61% 85%,50% 100%,39% 85%,21% 91%,21% 72%,2% 65%,14% 50%,2% 35%,21% 28%,21% 9%,39% 15%);
+}
+.vs::after{inset:-16px;background:var(--card-ink);z-index:-2}
+.vs::before{inset:-10px;background:linear-gradient(180deg,#fff6b0,var(--lemon) 50%,#ff9f3c)}
+
+.go{
+  position:relative;overflow:hidden;
+  border:5px solid var(--card-ink);
+  background:linear-gradient(180deg,#fff6b0 0%,var(--lemon) 50%,#ffc93c 100%);
+  box-shadow:0 8px 0 var(--card-ink), 0 20px 32px rgba(0,0,0,.4);
+}
+.go:active{box-shadow:0 2px 0 var(--card-ink)}
+.go::after{
+  content:'';position:absolute;top:0;bottom:0;width:38%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite;
+}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.go .dice{border:3px solid #fff}
+
+.bub:nth-child(n){
+  background-image:radial-gradient(circle at 32% 30%, rgba(255,255,255,.7) 0 8%, transparent 42%);
+  opacity:.3;
+}
+
+.panel{
+  border:5px solid var(--card-ink);border-bottom:0;
+  background:
+    radial-gradient(rgba(255,247,232,.06) 1.5px, transparent 1.7px) 0 0/18px 18px,
+    linear-gradient(180deg,#2e2160,var(--panel));
+  box-shadow:0 -10px 0 rgba(255,228,92,.9);
+}
+.chip.on{box-shadow:0 4px 0 var(--card-ink)}
+.mode.on{border-color:var(--card-ink);box-shadow:0 5px 0 var(--card-ink)}
+.round,.done{border:4px solid var(--card-ink);box-shadow:0 6px 0 var(--card-ink)}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
 }
@@ -247,7 +364,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
     <button class="gear" id="gear" type="button" aria-label="Ajustes: jugadores y categorías">⚙️</button>
   </div>
 
-  <div class="turn" id="turn"><span>Le toca a</span><b id="who">Todos</b></div>
+  <div class="turn" id="turn"><span class="av" id="av" aria-hidden="true">★</span><span>Le toca a</span><b id="who">Todos</b></div>
   <p class="said" id="said"></p>
   <div class="meta">
     <span class="pill" id="modePill">🎲 Aleatorio</span>
@@ -257,12 +374,14 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
 
   <section class="arena" id="arena" aria-live="polite">
     <button class="opt a" id="optA" type="button">
+      <span class="stk" aria-hidden="true">🦆</span>
       <span class="tag">A</span>
       <span class="txt">Que tu abuela sea un semáforo</span>
       <span class="result"><span class="meter"><i></i></span><span class="pct"></span></span>
     </button>
     <div class="vs" aria-hidden="true">VS</div>
     <button class="opt b" id="optB" type="button">
+      <span class="stk" aria-hidden="true">🌀</span>
       <span class="tag">B</span>
       <span class="txt">Que tu semáforo sea tu abuela</span>
       <span class="result"><span class="meter"><i></i></span><span class="pct"></span></span>
@@ -296,7 +415,17 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(id){ return document.getElementById(id); };
-  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  /* pick sin repetir: cada lista recuerda sus últimos elementos y los evita */
+  function pick(arr){
+    if (arr.length < 3) return arr[Math.floor(Math.random()*arr.length)];
+    var h = arr._h || (arr._h = []);
+    var lim = Math.min(Math.floor(arr.length * 0.6), 25);
+    var i, t = 0;
+    do { i = Math.floor(Math.random()*arr.length); t++; } while (h.indexOf(i) !== -1 && t < 40);
+    h.push(i);
+    if (h.length > lim) h.shift();
+    return arr[i];
+  }
   function rnd(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
   function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
@@ -335,10 +464,35 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
   var etiquetas2 = ['de gente imaginaria','de patos','de calcetines','de fantasmas','de croquetas','de abuelas con paraguas'];
   var botones = ['¿Qué prefieres?','¡Otra!','¡Más caos!','¡Lánzame!','¡Sorpréndeme!','Dale al dado','¡Rómpeme el cerebro!','¡Otra, jefe!','¡Siguiente!'];
 
-  function nombre(){
-    var s = pick(silabas1) + pick(silabas2) + (Math.random() < 0.4 ? pick(silabas2) : '');
-    return pick(tratos) + ' ' + s.charAt(0).toUpperCase() + s.slice(1);
-  }
+  /* Sin personajes inventados: «nombre()» ahora devuelve una cosa aleatoria */
+  function nombre(){ return pick(cosas); }
+
+  sujetos.push(
+    'una farola con insomnio','un buzón de correos','una bandada de palomas','un tiburón en patinete','un sofá con ruedas',
+    'una escalera mecánica','un pulpo','una piña','un señor que vende globos','un perrito caliente gigante','un robot aspirador',
+    'una vaca','un panda','un semáforo','un caracol','una ballena','un horno','un huevo frito','un cocodrilo','una estatua',
+    'un kiwi','un flamenco','una tortuga','un camello','una impresora','un llavero','un fantasma','un ventilador',
+    'una gaviota','una aceituna','un cohete','una tuneladora','un yeti','una sandía','una grúa','un pez globo'
+  );
+  acciones.push(
+    'te siga hasta el baño','te haga cosquillas','te cante el himno','te ladre','te imite','te pida dinero prestado',
+    'te dé la mano muy fuerte','se siente encima de ti','te esconda las llaves','te escriba al WhatsApp','te salude con la mano',
+    'te pise','se ría de tu ropa','te pida una foto','te abrace','te lama la oreja','se coma tu comida','te sople en la cara'
+  );
+  cuandos.push(
+    'en el metro','en tu boda','cada hora en punto','en los exámenes','al despertar','en la ducha','cuando bostezas',
+    'en Navidad','cada vez que comes','en el gimnasio','cuando hablas por teléfono','al salir de casa','cada domingo'
+  );
+  lugares.push(
+    'en una isla de chocolate','dentro de una caja de cereales','en la Luna','en un iglú en el desierto','en un barco pirata',
+    'dentro de un globo aerostático','en un castillo hinchable','en lo alto de una grúa','en un submarino amarillo',
+    'en una cueva llena de murciélagos','en un parque de atracciones abandonado','en una casa sin paredes','dentro de una nevera'
+  );
+  armas.push('una baguette','una chancla','un plátano','una almohada','un churro','un rollo de papel higiénico','una sartén','una barra de pan duro','un globo de agua','un peine');
+  cosasRaras.push('una piña con gafas','un ladrillo','una lámpara de lava','un cubo de Rubik','un trozo de queso','una escoba','un patinete','una almeja','una sandía','un bocadillo de calamares','una maceta','una aspiradora');
+  comidas.push('pizza de piña','helado de ajo','sopa de letras sin letras','churros con ketchup','sushi de chorizo','tortilla sin patata','galletas de cebolla','macarrones con Nocilla');
+  bebidas.push('leche con sal','zumo de pepinillo','Coca-Cola caliente','agua del grifo con limón y pimienta','gazpacho caliente');
+  var cosas = sujetos;
   function forma(){
     return rnd(38,68)+'% '+rnd(32,62)+'% '+rnd(38,68)+'% '+rnd(32,62)+'% / '+rnd(38,66)+'% '+rnd(34,64)+'% '+rnd(38,66)+'% '+rnd(34,64)+'%';
   }
@@ -370,7 +524,17 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
     function(){ return 'Que ' + pick(cosasRaras) + ' sea tu ' + pick(roles); },
     function(){ return 'Que cada ' + pick(['paso','suspiro','parpadeo','bostezo','hipo']) + ' que des ' + pick(consec); },
     function(){ return 'Ser ' + pick(sujetos) + ' durante ' + pick(tiempos) + ' pero conservando tu memoria'; },
-    function(){ return 'Que ' + pick(sujetos) + ' te siga a todas partes y solo diga «' + pick(['mañana','¡Eureka!','pfff','qué pasa, tío','ahí lo dejo','oído cocina']) + '»'; }
+    function(){ return 'Que ' + pick(sujetos) + ' te siga a todas partes y solo diga «' + pick(['mañana','¡Eureka!','pfff','qué pasa, tío','ahí lo dejo','oído cocina']) + '»'; },
+    function(){ return 'Tener la cabeza de ' + pick(sujetos) + ' durante ' + pick(tiempos); },
+    function(){ return 'Que tu casa esté hecha de ' + pick(comidas); },
+    function(){ return 'Ir a trabajar ' + pick(['montado en','dentro de','empujando','persiguiendo a']) + ' ' + pick(sujetos); },
+    function(){ return 'Que en tu móvil solo funcione ' + pick(['la calculadora','la linterna','el tiempo de Burgos','un juego de pescar','la radio de una gasolinera']); },
+    function(){ return 'Encontrarte ' + pick(sujetos) + ' ' + pick(lugares); },
+    function(){ return 'Cambiar tu cama por ' + pick(cosasRaras); },
+    function(){ return 'Que llueva ' + pick(['chanclas','aceitunas','cubitos de hielo','calcetines','confeti','patos de goma','croquetas']) + ' ' + pick(cuandos); },
+    function(){ return 'Tener que ' + pick(['saludar','abrazar','pedir perdón a','hacer un selfie con']) + ' ' + pick(sujetos) + ' ' + pick(cuandos); },
+    function(){ return 'Que tus manos sean ' + pick(['de plastilina','tenedores','esponjas','imanes','pinzas de cangrejo','manoplas de horno']); },
+    function(){ return 'Tener como mascota ' + pick(sujetos) + ' que ' + pick(acciones); }
   ];
   var todas = simple.concat(extra);
 
@@ -471,7 +635,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
 
   var MODES = [
     {id:'aleatorio', name:'Aleatorio', em:'🎲', d:'Raro pero suave', c:'#5cc8ff'},
-    {id:'muy', name:'Muy aleatorio', em:'🌀', d:'Caos con nombres inventados', c:'#a78bfa'},
+    {id:'muy', name:'Muy aleatorio', em:'🌀', d:'Caos total sin filtro', c:'#a78bfa'},
     {id:'loco', name:'Loco', em:'🤪', d:'Todo tiembla y grita', c:'#ff5d73'},
     {id:'sexo', name:'Sexo', em:'🔥', d:'Picante, +18, nada explícito', c:'#ff6fa8'},
     {id:'musica', name:'Música', em:'🎺', d:'Instrumentos y orquestas absurdas', c:'#ffb347'},
@@ -573,7 +737,17 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
     return lastPlayer;
   }
   function showWho(name, animate){
-    var w = $('who');
+    var w0 = $('who'), av = $('av');
+    var w = {
+      set textContent(t){
+        w0.textContent = t;
+        av.textContent = (t === 'Todos') ? '★' : t.charAt(0).toUpperCase();
+        var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360;
+        av.style.setProperty('--avc', 'hsl(' + h + ',85%,60%)');
+      },
+      classList: w0.classList,
+      get offsetWidth(){ return w0.offsetWidth; }
+    };
     var act = active();
     if (!name) { w.textContent = 'Todos'; return; }
     if (!animate || reduce || act.length < 2) { w.textContent = name; if (animate && !reduce) { w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); } return; }
@@ -602,8 +776,12 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--lemon);outline-
     $('banner').hidden = !chaos;
     var ca = pick(fondos), cb = pick(fondos), guard = 0;
     while (cb === ca && guard++ < 10) cb = pick(fondos);
-    optA.style.background = ca;
-    optB.style.background = cb;
+    optA.style.setProperty('--c', ca);
+    optB.style.setProperty('--c', cb);
+    var sa = pick(emojis), sb = pick(emojis), gs = 0;
+    while (sb === sa && gs++ < 10) sb = pick(emojis);
+    optA.querySelector('.stk').textContent = sa;
+    optB.querySelector('.stk').textContent = sb;
     optA.style.rotate = (Math.random()*8 - 4).toFixed(1) + 'deg';
     optB.style.rotate = (Math.random()*8 - 4).toFixed(1) + 'deg';
     optA.style.setProperty('--br', forma());
